@@ -34,13 +34,13 @@
 #define K_D 4
 
 // 全局棋盘，bss 0
-block2048_t b[4][4]  = 
+block2048_t b[4][4] /* = 
 {
     {2048,  1024,  512,   256},
     {16,  32, 64, 128},
     { 8, 4,  2,   2},
     { 0,  4, 16,   0}
-} ; // 测试用 GAME OVER 数据
+}*/ ; // 测试用 GAME OVER 数据
 char is_new[4][4];
 
 // MARK: 输入
@@ -378,13 +378,18 @@ void move_right()
 
 void init_env()
 {
-    srand(time(NULL)); // 初始化随机数种子
-
-#ifdef _WIN32
-    init_ui();
-#else
+#ifndef _WIN32
     sigset_t set;
     pthread_t tid;
+#endif
+    srand(time(NULL));
+    init_ui();
+
+#ifdef _WIN32
+
+// nothing
+
+#else
     sigfillset(&set); // 创建满信号集
     pthread_sigmask(SIG_BLOCK, &set, NULL); // 屏蔽所有信号（除了SIGSTOP和SIGKILL）
 
