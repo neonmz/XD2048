@@ -378,18 +378,13 @@ void move_right()
 
 void init_env()
 {
-#ifndef _WIN32
-    sigset_t set;
-    pthread_t tid;
-#endif
-    srand(time(NULL));
-    init_ui();
+    srand(time(NULL)); // 初始化随机数种子
 
 #ifdef _WIN32
-
-// nothing
-
+    init_ui();
 #else
+    sigset_t set;
+    pthread_t tid;
     sigfillset(&set); // 创建满信号集
     pthread_sigmask(SIG_BLOCK, &set, NULL); // 屏蔽所有信号（除了SIGSTOP和SIGKILL）
 
