@@ -71,6 +71,7 @@ void wordCentral(){
 
 }
 
+//输入
 _EXTERN_C char sgetchar() {
     for(;;) {
         getmessage(&msg, EX_KEY | EX_WINDOW);
@@ -101,7 +102,7 @@ _EXTERN_C char sgetchar() {
 _EXTERN_C void dump() {
     cleardevice();
 
-    // roundrect(10 , );
+
    
 
     setorigin(BOARD_XL, BOARD_YT);
@@ -117,9 +118,12 @@ _EXTERN_C void dump() {
             int y = CELL_GAP + i * (CELL_GAP + CELL_W);
             TileStyle st = getTileStyle(b[i][j]);
         
+            //数字颜色及样式
             gettextstyle(&text);
             text.lfHeight = st.font_size;
             settextstyle(&text);
+
+
             setfillcolor(st.bc);//棋子颜色
             solidroundrect(x, y, x + CELL_W, y + CELL_W, 20, 20);//棋子位置
             //棋子数字
